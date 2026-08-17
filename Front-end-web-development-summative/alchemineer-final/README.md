@@ -39,7 +39,7 @@ js/
   results.js       Stored results, canvas radar, narrative, plan
   Contact.js       Feedback form wiring
 assets/
-  images/kelechi-placeholder.svg   Photo slot (replace before submission)
+  images/my image   
   audio/demo-break.mp3 (+ .ogg)    Original spoken narration for Q10
 README.md
 ```
@@ -61,15 +61,6 @@ plays a vendored Lottie illustration via `js/vendor/lottie.min.js`
 timer, validation, and the results canvas stay vanilla. The page still
 works offline for everything except the font files.
 
-## Two things to swap before you publish
-
-1. **Contact photo.** `contact.html` currently shows
-   `assets/images/kelechi-placeholder.svg`. Drop a real photograph into
-   `assets/images/` and update the `src` on the author image. The circle
-   uses `object-fit: cover`, so a portrait photograph will crop cleanly.
-2. **GitHub link.** The "View on GitHub" button on `contact.html` still
-   points at a placeholder URL. Update the `href` once the repository is
-   public.
 
 ## Feature checklist (brief to implementation)
 
@@ -100,9 +91,3 @@ works offline for everything except the font files.
 Everything is client-side. The intake form, quiz results, and feedback
 form write to `localStorage` only. Nothing leaves the browser.
 
-## Academic notes
-
-See `SPEC.md` for the locked design decisions. A Sources and AI
-Transparency draft will sit alongside the repository for submission.
-The spoken narration in `assets/audio/demo-break.mp3` is original
-speech generated for this project (see that document).
