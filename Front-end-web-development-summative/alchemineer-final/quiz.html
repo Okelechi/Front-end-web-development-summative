@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Assessment · ALCHEMINEER</title>
+<meta name="description" content="10 questions across interest, problem-solving, technical reasoning, work preference and persistence.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/quiz.css">
+</head>
+<body class="quiz-body">
+
+<header class="site-nav quiz-nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" data-alchemineer-logo></span>
+      <span>ALCHEMINEER<small>The Assessment</small></span>
+    </a>
+    <div class="quiz-nav-timer">
+      <span class="timer-label">Time remaining</span>
+      <span class="timer-display" id="timer-display" role="timer" aria-live="polite">05:00</span>
+    </div>
+  </div>
+</header>
+
+<main class="quiz-shell">
+  <div class="wrap quiz-wrap">
+
+    <!-- =====================================================================
+         PROGRESS — an alembic/vial that fills as questions are answered,
+         replacing a generic progress bar with something in-theme.
+         ================================================================== -->
+    <div class="quiz-progress" aria-hidden="false">
+      <div class="vial" id="progress-vial" aria-label="Quiz progress">
+        <div class="vial-glass">
+          <div class="vial-liquid" id="vial-liquid" style="height: 0%"></div>
+        </div>
+        <div class="vial-neck"></div>
+      </div>
+      <div class="quiz-progress-text">
+        <span id="question-counter">Question 1 of 10</span>
+        <span class="streak-indicator" id="streak-indicator" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         QUESTION STAGE — quiz.js injects the current question's markup here.
+         Question "types" rendered by quiz.js: mcq | hotspot | audio
+         ================================================================== -->
+    <section class="question-stage" id="question-stage" aria-live="polite">
+      <!-- populated by js/quiz.js -->
+    </section>
+
+    <div class="quiz-controls">
+      <p class="quiz-hint" id="quiz-hint">Select an answer to continue.</p>
+      <button type="button" class="btn btn-primary" id="next-btn" disabled>Next →</button>
+    </div>
+
+  </div>
+
+  <!-- =======================================================================
+       TIMEOUT LOCK OVERLAY — shown when the countdown reaches zero. Controls
+       are disabled underneath and the current state is auto-submitted.
+       ==================================================================== -->
+  <div class="lock-overlay" id="lock-overlay" hidden>
+    <div class="lock-card">
+      <p class="eyebrow">Time's up</p>
+      <h2>Locking in your answers.</h2>
+      <p>The assessment has recorded what you completed. You will be taken to your results.</p>
+      <div class="lock-spinner" aria-hidden="true"></div>
+    </div>
+  </div>
+</main>
+
+<!-- Hidden audio element used by the audio-based question (js/quiz.js wires
+     the custom play/pause/replay controls to it — no native browser
+     controls are shown, per the brief's "custom JS control events"). -->
+<audio id="quiz-audio" preload="auto">
+  <source src="assets/audio/demo-break.mp3" type="audio/mpeg">
+  <source src="assets/audio/demo-break.ogg" type="audio/ogg">
+</audio>
+
+<script src="js/nav.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+/* =========================================================================
+   landing.css — page-specific styles for index.html
+   Bugster-like product marketing: airy hero, grid wash, soft cards.
+   ========================================================================= */
+
+/* -- HERO ----------------------------------------------------------------- */
+.hero {
+  padding: 28px 0 64px;
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+}
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 32px;
+  align-items: center;
+  background: var(--surface);
+  border-radius: 28px;
+  padding: 56px 48px;
+  border: 1px solid rgba(42,42,42,.06);
+}
+.hero-copy h1 {
+  font-size: clamp(2.6rem, 5.4vw, 4.2rem);
+  line-height: 1.02;
+  margin-bottom: .35em;
+  color: var(--ink);
+  font-weight: 800;
+}
+.hero-copy h1 em { color: var(--ink); font-style: normal; }
+.hero-lede { font-size: 1.08rem; color: var(--muted); max-width: 46ch; }
+.hero-actions { display: flex; gap: 12px; margin: 28px 0 14px; flex-wrap: wrap; }
+.hero-meta { font-family: var(--font-mono); font-size: .78rem; color: var(--muted); }
+
+.hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-lottie {
+  width: min(520px, 100%);
+  aspect-ratio: 997 / 877;
+  filter: drop-shadow(0 24px 48px rgba(109,74,255,.16));
+}
+.hero-lottie svg { width: 100%; height: 100%; }
+
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; text-align: center; padding: 32px 22px; }
+  .hero-lede { margin: 0 auto; }
+  .hero-actions { justify-content: center; }
+  .hero-visual { order: -1; }
+  .hero-lottie { width: min(320px, 80%); }
+}
+
+/* -- STAT STRIP ------------------------------------------------------------ */
+.stat-strip {
+  background: transparent;
+  border-top: none;
+  border-bottom: none;
+  padding: 12px 0 48px;
+}
+.stat-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+.stat-item { text-align: left; }
+.stat-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.stat-label { color: var(--muted); font-size: .94rem; max-width: 32ch; }
+.stat-label em { color: var(--ink); font-style: normal; font-weight: 600; }
+
+@media (max-width: 760px) {
+  .stat-strip-grid { grid-template-columns: 1fr; text-align: center; }
+  .stat-label { margin: 0 auto; }
+}
+
+/* -- HOW IT WORKS ----------------------------------------------------------- */
+.how-it-works { padding: 88px 0; }
+.how-it-works h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); max-width: 16ch; margin-bottom: 40px; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.step {
+  padding: 24px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 24px;
+  padding: 0 8px;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  color: var(--ink);
+  background: var(--lime);
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+.step h3 { font-size: 1.08rem; margin-bottom: .4em; color: var(--ink); letter-spacing: -0.02em; }
+.step p { font-size: .9rem; color: var(--muted); margin: 0; }
+
+@media (max-width: 860px) {
+  .steps { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .steps { grid-template-columns: 1fr; }
+}
+
+/* -- INTAKE FORM ------------------------------------------------------------- */
+.intake {
+  padding: 80px 0 110px;
+  scroll-margin-top: calc(var(--nav-height) + 16px);
+}
+.intake-grid {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 56px;
+  align-items: start;
+}
+.intake-copy h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+.intake-copy p { color: var(--muted); max-width: 36ch; }
+
+.intake-form {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 34px;
+  box-shadow: var(--shadow-md);
+}
+.intake-form .btn { width: 100%; justify-content: center; margin-top: 8px; }
+
+@media (max-width: 860px) {
+  .intake-grid { grid-template-columns: 1fr; }
+  .intake-form { padding: 26px; }
+}

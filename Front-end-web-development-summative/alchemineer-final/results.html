@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Results · ALCHEMINEER</title>
+<meta name="description" content="Your ALCHEMINEER profile: scored breakdown, recommended track and a first project to start building.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/results.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" data-alchemineer-logo></span>
+      <span>ALCHEMINEER<small>ALC Mauritius · Career Pathfinder</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links">
+      <a href="about.html">About</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="explore-tracks.html">Explore tracks</a>
+      <a href="contact.html">Contact</a>
+      <a href="quiz.html" class="btn btn-primary">Retake</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- Empty-state shown only if there's no quiz data in localStorage yet -->
+  <section class="results-empty" id="results-empty" hidden>
+    <div class="wrap">
+      <p class="eyebrow">No results yet</p>
+      <h1>You have not completed the assessment.</h1>
+      <p>Take the 5-minute quiz to get your profile, track recommendation, and first project.</p>
+      <a href="index.html#begin" class="btn btn-primary">Begin Journey</a>
+    </div>
+  </section>
+
+  <div id="results-content" hidden>
+
+    <section class="results-hero">
+      <div class="wrap">
+        <p class="eyebrow" id="results-greeting">Your profile</p>
+        <h1>Here is what your answers say.</h1>
+        <p class="results-lede" id="results-timeout-note"></p>
+        <p class="results-narrative" id="results-narrative"></p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CANVAS RADAR CHART — required HTML5 Canvas element, drawn with
+         the plain 2D context (no charting libraries), see js/results.js
+         =================================================================== -->
+    <section class="results-chart">
+      <div class="wrap chart-grid">
+        <div class="chart-card">
+          <canvas id="radar-canvas" width="440" height="440" role="img" aria-label="Radar chart of your five scored dimensions"></canvas>
+        </div>
+        <div class="chart-legend" id="chart-legend"><!-- populated by results.js --></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CATEGORY BREAKDOWN — descriptive feedback per dimension
+         =================================================================== -->
+    <section class="results-breakdown">
+      <div class="wrap">
+        <p class="eyebrow">The breakdown</p>
+        <h2>What each score means for you.</h2>
+        <div class="breakdown-list" id="breakdown-list"><!-- populated by results.js --></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TRACK RECOMMENDATION + NEXT STEP
+         =================================================================== -->
+    <section class="results-track">
+      <div class="wrap track-card-outer" id="track-recommendation"><!-- populated by results.js --></div>
+    </section>
+
+    <section class="results-plan">
+      <div class="wrap plan-card" id="starting-plan"><!-- populated by results.js --></div>
+    </section>
+
+    <section class="results-actions">
+      <div class="wrap results-actions-inner">
+        <a href="explore-tracks.html" class="btn btn-ghost">Explore all tracks</a>
+        <a href="quiz.html" class="btn btn-primary">Retake the assessment</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand"><span class="brand-mark" data-alchemineer-logo></span> ALCHEMINEER</div>
+    <nav class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <p class="footer-note">Built by Kelechi Oparaji, first-year Software Engineering student at ALC Mauritius.</p>
+  </div>
+</footer>
+
+<script src="js/nav.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/results.js"></script>
+</body>
+</html>

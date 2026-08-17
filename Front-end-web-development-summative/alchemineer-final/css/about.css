@@ -1,0 +1,110 @@
+/* =========================================================================
+   about.css — page-specific styles for about.html
+   ========================================================================= */
+
+.about-hero { padding: 76px 0 40px; }
+.about-hero h1 { font-size: clamp(2rem, 4.2vw, 3rem); max-width: 22ch; line-height: 1.14; }
+.about-hero h1 em { color: var(--accent); font-style: normal; }
+.about-lede { color: var(--text-on-dark-dim); font-size: 1.05rem; max-width: 50ch; }
+
+/* -- FINDINGS / 80-20 --------------------------------------------------- */
+.findings { padding: 50px 0 90px; }
+.findings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+.bar-chart { display: flex; flex-direction: column; gap: 30px; }
+.bar-row p { font-size: .92rem; color: var(--text-on-dark-dim); margin: 10px 0 0; }
+.bar-row strong { color: var(--text-on-dark); }
+.bar-track {
+  height: 46px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-left: 16px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #fff;
+  border-radius: var(--radius-sm);
+  animation: bar-grow 1.1s var(--ease-alchemy) both;
+}
+.bar-fill--large { width: 80%; background: linear-gradient(90deg, var(--accent), #4C82FF); color: #fff; }
+.bar-fill--small { width: 20%; background: linear-gradient(90deg, var(--ok), #3cbc96); color: #06201b; }
+@keyframes bar-grow { from { width: 0; } }
+
+.findings-copy h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.findings-copy p { color: var(--text-on-dark-dim); }
+
+@media (max-width: 860px) {
+  .findings-grid { grid-template-columns: 1fr; }
+}
+
+/* -- TRANSMUTATION FLOW --------------------------------------------------- */
+.transmute {
+  padding: 90px 0;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.transmute h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); max-width: 22ch; margin-bottom: 50px; }
+.transmute-flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.tf-stage {
+  flex: 1;
+  text-align: center;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 26px 18px;
+}
+.tf-stage svg { width: 68px; height: 68px; margin: 0 auto 14px; }
+.tf-stage h3 { font-size: 1.1rem; margin-bottom: .35em; }
+.tf-stage p { font-size: .86rem; color: var(--text-on-dark-dim); margin: 0; }
+.tf-arrow { font-size: 1.6rem; color: var(--brass); flex-shrink: 0; }
+
+@media (max-width: 760px) {
+  .transmute-flow { flex-direction: column; }
+  .tf-arrow { transform: rotate(90deg); }
+}
+
+/* -- PORTFOLIO PROMISE ----------------------------------------------------- */
+.portfolio-promise { padding: 90px 0 110px; }
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 56px;
+  align-items: center;
+}
+.portfolio-promise h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.portfolio-promise p { color: var(--text-on-dark-dim); max-width: 46ch; }
+
+.promise-list { display: flex; flex-direction: column; gap: 16px; }
+.promise-list li {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  font-size: .94rem;
+  color: var(--text-on-dark-dim);
+}
+.promise-list li span { font-family: var(--font-mono); color: var(--brass); flex-shrink: 0; }
+
+@media (max-width: 860px) {
+  .portfolio-grid { grid-template-columns: 1fr; }
+}

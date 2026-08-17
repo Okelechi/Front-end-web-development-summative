@@ -1,0 +1,385 @@
+/* =========================================================================
+   ALCHEMINEER — GLOBAL STYLESHEET
+   Design tokens + reset + shared layout (nav, footer, buttons, logo seal).
+   Page-specific styles live in their own css/*.css files and are loaded
+   AFTER this one, so they may override these rules where needed.
+   ========================================================================= */
+
+/* -- Font imports ---------------------------------------------------------
+   Plus Jakarta Sans matches the Bugster marketing face: bold, slightly
+   rounded geometric grotesk. IBM Plex Mono stays on timers and labels. */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap');
+
+/* -------------------------------------------------------------------------
+   DESIGN TOKENS
+   Bugster system (from their live marketing site):
+   cream paper canvas, charcoal type, electric blue mark, lime CTA.
+   Older token names are aliased so page CSS keeps working.
+   ---------------------------------------------------------------------- */
+:root {
+  --page:           #EFEBE3;
+  --surface:        #F7F4EC;
+  --surface-2:      #E7E2D6;
+  --ink:            #2A2A2A;
+  --muted:          #5C5C5C;
+  --line:           #DDD6C8;
+  --accent:         #2F6BFF;
+  --accent-bright:  #4C82FF;
+  --accent-soft:    #E4ECFF;
+  --lime:           #E4F08A;
+  --lime-hover:     #D6E46A;
+  --ok:             #1F9D7A;
+  --ok-soft:        #E5F7F1;
+  --danger:         #E5484D;
+  --danger-soft:    #FDECEC;
+
+  /* aliases used by existing page stylesheets */
+  --ink-soft:       var(--surface);
+  --ink-line:       var(--line);
+  --parchment:      var(--page);
+  --parchment-soft: var(--surface);
+  --parchment-line: var(--line);
+  --brass:          var(--accent);
+  --brass-bright:   var(--accent-bright);
+  --verdigris:      var(--ok);
+  --violet:         var(--accent);
+  --ember:          var(--danger);
+  --ember-bright:   var(--danger);
+  --text-on-dark:   var(--ink);
+  --text-on-dark-dim: var(--muted);
+  --text-on-light:  var(--ink);
+  --text-on-light-dim: var(--muted);
+
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body:    'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:    'IBM Plex Mono', 'Courier New', monospace;
+
+  --max-width: 1120px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --nav-height: 72px;
+
+  --ease-alchemy: cubic-bezier(.22,.68,.36,1);
+  --shadow-sm: 0 1px 2px rgba(19,17,26,.04), 0 8px 24px rgba(19,17,26,.04);
+  --shadow-md: 0 16px 40px rgba(19,17,26,.08);
+}
+
+/* -------------------------------------------------------------------------
+   RESET
+   ---------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background-color: var(--page);
+  background-image: radial-gradient(rgba(42,42,42,.045) 0.7px, transparent 0.7px);
+  background-size: 3px 3px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Honour the hidden attribute even when a later rule sets display:flex.
+   This is the quiz lock-overlay bug: author display:flex was beating UA [hidden]. */
+[hidden] { display: none !important; }
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font-family: inherit; font-size: inherit; color: inherit; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; margin: 0 0 .5em; }
+p { margin: 0 0 1em; }
+
+/* Respect reduced motion everywhere in the project */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Visible keyboard focus — never suppressed, only restyled */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* -------------------------------------------------------------------------
+   BUTTONS
+   ---------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: .92rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform .18s var(--ease-alchemy), box-shadow .18s var(--ease-alchemy), background .18s ease, color .18s ease, border-color .18s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+  background: var(--lime);
+  color: var(--ink);
+  border-color: rgba(42,42,42,.08);
+  box-shadow: none;
+}
+.btn-primary:hover { background: var(--lime-hover); color: var(--ink); }
+
+.btn-ghost {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: rgba(42,42,42,.18);
+  box-shadow: none;
+}
+.btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+
+.btn-ghost-light {
+  background: transparent;
+  color: var(--text-on-light);
+  border-color: var(--parchment-line);
+}
+.btn-ghost-light:hover { border-color: var(--brass); color: #8a6a10; }
+
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none !important; }
+
+/* -------------------------------------------------------------------------
+   NAV — shared across every page. Markup is duplicated per page (static
+   site, no templating) but behaviour lives in js/nav.js.
+   ---------------------------------------------------------------------- */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  background: rgba(247,244,236,.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+}
+.site-nav .wrap { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.28rem;
+  color: var(--ink);
+}
+.brand .brand-mark { width: 32px; height: 32px; flex-shrink: 0; }
+.brand .brand-mark svg { width: 100%; height: 100%; }
+.brand small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: .58rem;
+  letter-spacing: .08em;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+.nav-links a {
+  font-size: .98rem;
+  color: var(--ink);
+  position: relative;
+  padding: 6px 0;
+  font-weight: 500;
+  transition: color .15s ease;
+}
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--ink); }
+.nav-links a[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.nav-links .btn { margin-left: 6px; padding: 10px 18px; font-weight: 600; }
+.nav-links a.btn-primary,
+.nav-links a.btn-primary:hover,
+.nav-links a.btn-primary[aria-current="page"] {
+  color: var(--ink);
+  background: var(--lime);
+}
+.nav-links a.btn-primary[aria-current="page"]::after { display: none; }
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius-sm);
+  width: 42px; height: 38px;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.nav-toggle span { width: 18px; height: 2px; background: var(--text-on-dark); display: block; }
+
+@media (max-width: 860px) {
+  .nav-toggle { display: flex; }
+  .nav-links {
+    position: absolute;
+    top: var(--nav-height);
+    left: 0; right: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 28px 22px;
+    gap: 4px;
+    display: none;
+  }
+  .nav-links.is-open { display: flex; }
+  .nav-links a { padding: 12px 0; border-bottom: 1px solid var(--ink-line); }
+  .nav-links .btn { margin: 10px 0 0; justify-content: center; }
+}
+
+/* -------------------------------------------------------------------------
+   FOOTER
+   ---------------------------------------------------------------------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 46px 0 30px;
+  margin-top: 72px;
+  background: transparent;
+}
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 1.05rem; }
+.footer-brand .brand-mark { width: 24px; height: 24px; }
+.footer-links { display: flex; gap: 22px; }
+.footer-links a { font-size: .85rem; color: var(--text-on-dark-dim); }
+.footer-links a:hover { color: var(--brass-bright); }
+.footer-note { font-family: var(--font-mono); font-size: .72rem; color: var(--text-on-dark-dim); width: 100%; opacity: .7; margin-top: 18px; }
+
+/* -------------------------------------------------------------------------
+   THE ALCHEMINEER SEAL — signature floating logo mark.
+   A transmutation circle fused with a circuit trace + chip, replacing the
+   orbit/chip/profile-card motif from the original sketch. Used in the hero
+   of index.html (large) and inline in the nav/footer (small). Rotation is
+   slow and continuous; prefers-reduced-motion disables it globally above.
+   ---------------------------------------------------------------------- */
+.seal-spin { animation: seal-rotate 40s linear infinite; transform-origin: 50% 50%; }
+.seal-spin-rev { animation: seal-rotate-rev 60s linear infinite; transform-origin: 50% 50%; }
+.seal-pulse { animation: seal-pulse 4s ease-in-out infinite; transform-origin: 50% 50%; }
+@keyframes seal-rotate { to { transform: rotate(360deg); } }
+@keyframes seal-rotate-rev { to { transform: rotate(-360deg); } }
+@keyframes seal-pulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+
+/* -------------------------------------------------------------------------
+   FORM PRIMITIVES — shared by the landing page + contact page.
+   Real-time state toggling classes: .is-valid / .is-invalid (per brief).
+   ---------------------------------------------------------------------- */
+.field { margin-bottom: 20px; text-align: left; }
+.field label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: .74rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: var(--text-on-dark-dim);
+}
+.field input, .field textarea, .field select {
+  width: 100%;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 13px 14px;
+  color: var(--ink);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.field textarea { resize: vertical; min-height: 110px; }
+.field input:focus, .field textarea:focus, .field select:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+/* Real-time validation states */
+.field.is-valid input, .field.is-valid textarea, .field.is-valid select {
+  border-color: var(--ok);
+  box-shadow: 0 0 0 4px var(--ok-soft);
+}
+.field.is-invalid input, .field.is-invalid textarea, .field.is-invalid select {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 4px var(--danger-soft);
+}
+.error-message {
+  display: block;
+  min-height: 1.2em;
+  margin-top: 6px;
+  font-size: .78rem;
+  color: var(--ember-bright);
+  font-family: var(--font-mono);
+}
+.success-message {
+  display: block;
+  min-height: 1.2em;
+  margin-top: 6px;
+  font-size: .78rem;
+  color: var(--verdigris);
+  font-family: var(--font-mono);
+}
+.field-hint { font-size: .74rem; color: var(--text-on-dark-dim); margin-top: 5px; }
+
+.form-status-banner {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: .85rem;
+  margin-bottom: 22px;
+  display: none;
+}
+.form-status-banner.is-visible { display: block; }
+.form-status-banner.success { background: var(--ok-soft); border: 1px solid var(--ok); color: var(--ok); }
+.form-status-banner.error { background: var(--danger-soft); border: 1px solid var(--danger); color: var(--danger); }
+
+/* Utility */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}

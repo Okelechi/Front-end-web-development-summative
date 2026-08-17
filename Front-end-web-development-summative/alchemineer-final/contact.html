@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact and Feedback · ALCHEMINEER</title>
+<meta name="description" content="Meet the author of ALCHEMINEER and share feedback, report a confusing question, or contribute an idea.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/contact.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" data-alchemineer-logo></span>
+      <span>ALCHEMINEER<small>ALC Mauritius · Career Pathfinder</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links">
+      <a href="about.html">About</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="explore-tracks.html">Explore tracks</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a href="index.html#begin" class="btn btn-primary">Begin Journey</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- =====================================================================
+       AUTHOR CARD
+       NOTE: /assets/images/kelechi-placeholder.svg is a placeholder avatar
+       generated for this build. Swap it for a real photo by replacing that
+       file (or updating the <img src> below) — see README.md.
+       ================================================================== -->
+  <section class="author-section">
+    <div class="wrap author-grid">
+      <div class="author-photo">
+        <!-- Photo slot: replace kelechi-placeholder.svg with your portrait
+             (jpg or png) and update the src below. object-fit: cover keeps
+             any later photo framed in the circle. -->
+        <img src="assets/images/author.jpg" alt="Kelechi Oparaji" width="220" height="220">
+      </div>
+      <div class="author-copy">
+        <p class="eyebrow">Built by</p>
+        <h1>Kelechi Oparaji</h1>
+        <p class="author-role">First-year Software Engineering student, African Leadership College of Higher Education, Mauritius</p>
+        <p class="author-bio">ALCHEMINEER started as an answer to a question I kept hearing from classmates:
+          "why did you pick this?" The usual reply was a shrug. This tool is built to give the next intake
+          something better: a structured look at their own interests and habits, and a first project to start on.</p>
+        <div class="author-links">
+          <!-- NOTE: replace with the real repository URL before publishing -->
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.79-.25.79-.55v-1.94c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.77.12 3.06.74.8 1.18 1.83 1.18 3.09 0 4.43-2.7 5.4-5.28 5.69.42.36.78 1.07.78 2.16v3.2c0 .3.21.66.8.55A10.51 10.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+        <!-- <p class="author-note">GitHub link above is a placeholder. Point it at the public repository once it is published.</p> -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FEEDBACK FORM — validated inline, no browser alerts
+       ================================================================== -->
+  <section class="feedback-section">
+    <div class="wrap feedback-grid">
+      <div class="feedback-copy">
+        <p class="eyebrow">Help make ALCHEMINEER better</p>
+        <h2>Share feedback, report a confusing question, or contribute an idea.</h2>
+        <p>If a quiz question felt unclear, a track description missed something,
+          or you have an idea for career guidance at ALC, send it here. There is
+          no server behind this form. A valid message is stored in this browser
+          so the interaction can be demonstrated.</p>
+      </div>
+
+      <form class="feedback-form" id="feedback-form" novalidate>
+        <div class="form-status-banner" id="feedback-status" role="status"></div>
+
+        <div class="field" id="field-name">
+          <label for="cf-name">Your name</label>
+          <input type="text" id="cf-name" name="name" placeholder="e.g. Priya Naidoo" autocomplete="name">
+          <small class="error-message"></small>
+        </div>
+
+        <div class="field" id="field-email">
+          <label for="cf-email">Email</label>
+          <input type="email" id="cf-email" name="email" placeholder="o.ojukwu@alustudent.com" autocomplete="email">
+          <small class="error-message"></small>
+        </div>
+
+        <div class="field" id="field-type">
+          <label for="cf-type">What's this about?</label>
+          <select id="cf-type" name="type">
+            <option value="feedback">General feedback</option>
+            <option value="bug">A confusing or broken question</option>
+            <option value="idea">An idea to contribute</option>
+          </select>
+          <small class="error-message"></small>
+        </div>
+
+        <div class="field" id="field-message">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" placeholder="Tell us what happened, or what you would add."></textarea>
+          <small class="error-message"></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="feedback-submit">Send feedback</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand"><span class="brand-mark" data-alchemineer-logo></span> ALCHEMINEER</div>
+    <nav class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="explore-tracks.html">Explore tracks</a>
+    </nav>
+    <p class="footer-note">Built by Kelechi Oparaji, first-year Software Engineering student at ALC Mauritius.</p>
+  </div>
+</footer>
+
+<script src="js/nav.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/Contact.js"></script>
+</body>
+</html>

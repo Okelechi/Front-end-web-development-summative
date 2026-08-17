@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALCHEMINEER: Find your engineering path</title>
+<meta name="description" content="ALCHEMINEER is a career pathfinder for incoming software engineering students at ALC Mauritius. Turn confusion into a confident, evidence-based path.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+<!-- =====================================================================
+     NAV — identical block reused on every page (see js/nav.js for the
+     shared behaviour: mobile toggle, active-link marking, logo injection)
+     ================================================================== -->
+<header class="site-nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" data-alchemineer-logo></span>
+      <span>ALCHEMINEER<small>ALC Mauritius · Career Pathfinder</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links">
+      <a href="about.html">About</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="explore-tracks.html">Explore tracks</a>
+      <a href="contact.html">Contact</a>
+      <a href="index.html#begin" class="btn btn-primary">Begin Journey</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===================================================================
+       HERO — the thesis. Big seal + the confusion→confidence promise.
+       =================================================================== -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">For incoming ALC software engineering students</p>
+        <h1>Turn “I don't know” <em>into a path.</em></h1>
+        <p class="hero-lede">
+          Most students starting software engineering cannot yet answer a simple
+          question: <em>why this, and toward what?</em> ALCHEMINEER runs a short,
+          evidence-based assessment of your interests, problem-solving, and work
+          style, then hands you a direction and the first project to start
+          building it.
+        </p>
+        <div class="hero-actions">
+          <a href="#begin" class="btn btn-primary">Begin Journey</a>
+          <a href="about.html" class="btn btn-ghost">Why this exists</a>
+        </div>
+        <p class="hero-meta">10 questions · about 5 minutes · results at once</p>
+      </div>
+      <div class="hero-visual">
+        <div id="hero-lottie" class="hero-lottie" role="img" aria-label="Illustrated student at a desk, considering their next step"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       STAT STRIP — sets up the "about" story in miniature
+       =================================================================== -->
+  <section class="stat-strip">
+    <div class="wrap stat-strip-grid">
+      <div class="stat-item">
+        <span class="stat-num">80%</span>
+        <span class="stat-label">of new SE students say “I don't know” when asked why they chose this degree</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">20%</span>
+        <span class="stat-label">who seem certain are often deciding by <em>assumption</em>, not evidence</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">1</span>
+        <span class="stat-label">short assessment stands between confusion and a direction you can defend</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       HOW IT WORKS — a genuine ordered sequence, so numbering is earned
+       =================================================================== -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>Four steps, one clearer path.</h2>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num">01</span>
+          <h3>Answer honestly</h3>
+          <p>Ten short questions on interest, problem-solving, technical reasoning, work style, and persistence. Two of them you click or listen to, rather than only read.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">02</span>
+          <h3>Get your profile</h3>
+          <p>A scored breakdown across five dimensions, rendered as a live chart, with plain-language notes on what each score actually means for you.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">03</span>
+          <h3>See your track</h3>
+          <p>Your results point to a track (Full-Stack, AR/VR, Low-Level, or Machine Learning) with an honest look at what that work is like day to day.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">04</span>
+          <h3>Start building</h3>
+          <p>A first project sized for a first-year, so you leave with something in progress, not just a label.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       PRELIMINARY DETAILS FORM — real-time validated, no browser popups
+       =================================================================== -->
+  <section class="intake" id="begin">
+    <div class="wrap intake-grid">
+      <div class="intake-copy">
+        <p class="eyebrow">Before you begin</p>
+        <h2>Tell us who's asking.</h2>
+        <p>A few details so your results can carry your name. Nothing here
+          is shared beyond this tool. Every field checks itself as you type.</p>
+      </div>
+
+      <form class="intake-form" id="intake-form" novalidate>
+        <div class="form-status-banner" id="intake-status" role="status"></div>
+
+        <div class="field" id="field-fullname">
+          <label for="fullname">Full name</label>
+          <input type="text" id="fullname" name="fullname" placeholder="e.g. Kelechi Oparaji" autocomplete="name">
+          <small class="error-message"></small>
+        </div>
+
+        <div class="field" id="field-email">
+          <label for="email">Institutional email</label>
+          <input type="email" id="email" name="email" placeholder="o.ojukwu@alustudent.com" autocomplete="email">
+          <small class="error-message"></small>
+        </div>
+
+        <div class="field" id="field-studentid">
+          <label for="studentid">Student ID</label>
+          <input type="text" id="studentid" name="studentid" placeholder="e.g. SE2025-0142">
+          <small class="error-message"></small>
+        </div>
+
+        <div class="field" id="field-phone">
+          <label for="phone">Phone number <span class="field-hint">(optional)</span></label>
+          <input type="tel" id="phone" name="phone" placeholder="+230 5712 3456" autocomplete="tel">
+          <small class="error-message"></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="intake-submit">Begin Journey →</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- =======================================================================
+     FOOTER — identical block reused on every page
+     ==================================================================== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand"><span class="brand-mark" data-alchemineer-logo></span> ALCHEMINEER</div>
+    <nav class="footer-links">
+      <a href="about.html">About</a>
+      <a href="explore-tracks.html">Explore tracks</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <p class="footer-note">Built by Kelechi Oparaji, first-year Software Engineering student at ALC Mauritius.</p>
+  </div>
+</footer>
+
+<script src="js/nav.js"></script>
+<script src="js/vendor/lottie.min.js"></script>
+<script src="js/hero-lottie.js"></script>
+<script src="js/validation.js"></script>
+<script>
+  /* -----------------------------------------------------------------------
+     Intake form wiring. On successful submit, we stash the student's
+     details in localStorage (read later by results.html so the results
+     page can greet them by name) and route into the quiz.
+     -------------------------------------------------------------------- */
+  document.addEventListener('DOMContentLoaded', function () {
+    var form = document.getElementById('intake-form');
+    var status = document.getElementById('intake-status');
+
+    var nameInput  = document.getElementById('fullname');
+    var emailInput = document.getElementById('email');
+    var idInput    = document.getElementById('studentid');
+    var phoneInput = document.getElementById('phone');
+
+    attachFieldValidation(nameInput, AlchemyValidators.name);
+    attachFieldValidation(emailInput, AlchemyValidators.email);
+    attachFieldValidation(idInput, AlchemyValidators.studentId);
+    attachFieldValidation(phoneInput, AlchemyValidators.phone, { optional: true });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var allValid = validateAllFields([nameInput, emailInput, idInput, phoneInput]);
+
+      if (!allValid) {
+        status.textContent = 'Please fix the highlighted fields before continuing.';
+        status.className = 'form-status-banner error is-visible';
+        return;
+      }
+
+      status.textContent = 'Details saved. Taking you into the quiz.';
+      status.className = 'form-status-banner success is-visible';
+
+      localStorage.setItem('alchemineer_student', JSON.stringify({
+        fullname: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        studentid: idInput.value.trim(),
+        phone: phoneInput.value.trim()
+      }));
+
+      setTimeout(function () { window.location.href = 'quiz.html'; }, 700);
+    });
+  });
+</script>
+</body>
+</html>

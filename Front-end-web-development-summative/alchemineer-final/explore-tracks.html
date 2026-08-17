@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Tracks · ALCHEMINEER</title>
+<meta name="description" content="Four software engineering tracks: AR/VR, Low-Level Programming, Full-Stack Web Development, Machine Learning. Each with starter project ideas.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tracks.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" data-alchemineer-logo></span>
+      <span>ALCHEMINEER<small>ALC Mauritius · Career Pathfinder</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links">
+      <a href="about.html">About</a>
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="explore-tracks.html" aria-current="page">Explore tracks</a>
+      <a href="contact.html">Contact</a>
+      <a href="index.html#begin" class="btn btn-primary">Begin Journey</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tracks-hero">
+    <div class="wrap">
+      <p class="eyebrow">Four paths through software engineering</p>
+      <h1>Explore the tracks.</h1>
+      <p class="tracks-lede">Every track below is a real, ongoing world inside
+        software engineering, not a personality type. Read what the work is
+        actually like, then pick a project and start finding out for yourself.
+        If you already took the quiz, your <a href="results.html">results page</a>
+        points at the track that best fits how you answered.</p>
+    </div>
+  </section>
+
+  <section class="tracks-list">
+    <div class="wrap">
+
+      <!-- ============================= AR/VR ============================= -->
+      <article class="track-card" id="arvr">
+        <div class="track-head">
+          <span class="track-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><rect x="6" y="16" width="36" height="18" rx="6" fill="none" stroke="#8A76C4" stroke-width="2"/><circle cx="17" cy="25" r="4" fill="none" stroke="#8A76C4" stroke-width="2"/><circle cx="31" cy="25" r="4" fill="none" stroke="#8A76C4" stroke-width="2"/></svg>
+          </span>
+          <div>
+            <p class="eyebrow">Track 01</p>
+            <h2>AR / VR Development</h2>
+          </div>
+        </div>
+        <p>You build worlds people step into, not pages they scroll through.
+          Expect to spend as much time thinking in 3D space, motion, and
+          comfort as you do writing code. This track rewards patience with
+          engines, spatial math, and testing on real hardware rather than
+          only a browser tab.</p>
+        <div class="project-cols">
+          <div>
+            <h3>Small projects</h3>
+            <ul>
+              <li>A 3D object viewer you can rotate and inspect with mouse or touch</li>
+              <li>A simple AR filter that overlays a shape on a webcam feed</li>
+              <li>A "room scale" walkthrough of a single virtual room built in a game engine</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Bigger projects</h3>
+            <ul>
+              <li>An interactive VR tour of the ALC campus</li>
+              <li>A puzzle mini-game built for a VR headset with hand-tracking input</li>
+              <li>An AR study-aid app that overlays labelled diagrams on physical objects</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== LOW LEVEL PROGRAMMING ==================== -->
+      <article class="track-card" id="lowlevel">
+        <div class="track-head">
+          <span class="track-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="3" fill="none" stroke="#C9A227" stroke-width="2"/><path d="M16 20 L12 24 L16 28 M32 20 L36 24 L32 28 M27 16 L21 32" stroke="#C9A227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </span>
+          <div>
+            <p class="eyebrow">Track 02</p>
+            <h2>Low-Level Programming</h2>
+          </div>
+        </div>
+        <p>You work close to the hardware: memory, pointers, instruction
+          cycles, the material most frameworks hide on purpose. This
+          track suits people who get more satisfaction from understanding
+          <em>why</em> something is slow than from shipping a UI. Expect C,
+          C++, or Rust, and a lot of deliberate debugging.</p>
+        <div class="project-cols">
+          <div>
+            <h3>Small projects</h3>
+            <ul>
+              <li>A command-line tool that reimplements a Unix utility (like <code>grep</code> or <code>wc</code>)</li>
+              <li>A simple memory allocator you can trace and visualise</li>
+              <li>A bytecode interpreter for a tiny made-up instruction set</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Bigger projects</h3>
+            <ul>
+              <li>A basic operating system kernel that boots and prints to screen</li>
+              <li>A compiler for a small language, from lexer to running output</li>
+              <li>A network protocol implemented from raw sockets up</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ============= FULL STACK WEB DEVELOPMENT ============= -->
+      <article class="track-card" id="fullstack">
+        <div class="track-head">
+          <span class="track-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="24" rx="3" fill="none" stroke="#4FA394" stroke-width="2"/><line x1="6" y1="18" x2="42" y2="18" stroke="#4FA394" stroke-width="2"/><circle cx="12" cy="14" r="1.6" fill="#4FA394"/><rect x="14" y="38" width="20" height="4" rx="2" fill="none" stroke="#4FA394" stroke-width="2"/></svg>
+          </span>
+          <div>
+            <p class="eyebrow">Track 03</p>
+            <h2>Full-Stack Web Development</h2>
+          </div>
+        </div>
+        <p>You build the whole slice: the interface someone clicks, the
+          server logic behind it, and the database that remembers it all.
+          This track suits people who like seeing a finished, usable thing
+          quickly, and who don't mind context-switching between how
+          something looks and how it actually works underneath.</p>
+        <div class="project-cols">
+          <div>
+            <h3>Small projects</h3>
+            <ul>
+              <li>A personal task tracker with a real database behind it</li>
+              <li>A form-driven app (like this one!) with inline validation</li>
+              <li>A weather or timetable dashboard pulling live data from an API</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Bigger projects</h3>
+            <ul>
+              <li>A campus marketplace where ALC students can list and find items</li>
+              <li>A study-group finder with accounts, matching and messaging</li>
+              <li>A full clone of a tool you use daily, rebuilt from scratch</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== MACHINE LEARNING ==================== -->
+      <article class="track-card" id="ml">
+        <div class="track-head">
+          <span class="track-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle cx="12" cy="12" r="4" fill="none" stroke="#E7C24F" stroke-width="2"/><circle cx="12" cy="36" r="4" fill="none" stroke="#E7C24F" stroke-width="2"/><circle cx="36" cy="24" r="4" fill="none" stroke="#E7C24F" stroke-width="2"/><line x1="15" y1="14" x2="33" y2="22" stroke="#E7C24F" stroke-width="1.6"/><line x1="15" y1="34" x2="33" y2="26" stroke="#E7C24F" stroke-width="1.6"/></svg>
+          </span>
+          <div>
+            <p class="eyebrow">Track 04</p>
+            <h2>Machine Learning</h2>
+          </div>
+        </div>
+        <p>You spend more time with data than with UI: cleaning it, finding
+          patterns in it, and building models that make predictions from it.
+          This track rewards comfort with math and experimentation. A lot
+          of your debugging will be asking why a model is wrong, not why
+          code will not compile.</p>
+        <div class="project-cols">
+          <div>
+            <h3>Small projects</h3>
+            <ul>
+              <li>A spam or sentiment classifier trained on a public dataset</li>
+              <li>A handwriting digit recognizer using a small neural network</li>
+              <li>A recommendation script for movies or music based on ratings data</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Bigger projects</h3>
+            <ul>
+              <li>A model that predicts student grade risk from anonymised academic data</li>
+              <li>An image classifier deployed behind a simple web app</li>
+              <li>A chatbot fine-tuned on a specific, narrow domain</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="tracks-cta">
+    <div class="wrap tracks-cta-inner">
+      <h2>Not sure which track fits you?</h2>
+      <p>That's exactly what the assessment is for.</p>
+      <a href="index.html#begin" class="btn btn-primary">Begin Journey</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand"><span class="brand-mark" data-alchemineer-logo></span> ALCHEMINEER</div>
+    <nav class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <p class="footer-note">Built by Kelechi Oparaji, first-year Software Engineering student at ALC Mauritius.</p>
+  </div>
+</footer>
+
+<script src="js/nav.js"></script>
+</body>
+</html>

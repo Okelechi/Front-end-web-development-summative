@@ -1,0 +1,60 @@
+/* =========================================================================
+   contact.css — page-specific styles for contact.html
+   ========================================================================= */
+
+.author-section { padding: 76px 0 50px; }
+.author-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 44px;
+  align-items: center;
+}
+.author-photo img {
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-line);
+  object-fit: cover;
+  background: var(--ink-soft);
+}
+.author-copy h1 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); margin-bottom: .15em; }
+.author-role { color: var(--verdigris); font-size: .96rem; margin-bottom: 16px; }
+.author-bio { color: var(--text-on-dark-dim); max-width: 62ch; }
+.author-links { margin-top: 6px; }
+.author-links .btn svg { margin-right: 2px; }
+.author-note { font-family: var(--font-mono); font-size: .72rem; color: var(--text-on-dark-dim); opacity: .7; margin-top: 10px; }
+
+@media (max-width: 700px) {
+  .author-grid { grid-template-columns: 1fr; text-align: center; }
+  .author-photo { display: flex; justify-content: center; }
+  .author-bio { margin: 0 auto; }
+}
+
+/* -- FEEDBACK FORM ------------------------------------------------------- */
+.feedback-section {
+  padding: 60px 0 110px;
+  border-top: 1px solid var(--ink-line);
+  margin-top: 30px;
+}
+.feedback-grid {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 60px;
+  align-items: start;
+  padding-top: 60px;
+}
+.feedback-copy h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); max-width: 20ch; }
+.feedback-copy p { color: var(--text-on-dark-dim); max-width: 40ch; }
+
+.feedback-form {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 34px;
+  box-shadow: var(--shadow-md);
+}
+.feedback-form .btn { width: 100%; justify-content: center; margin-top: 8px; }
+
+@media (max-width: 860px) {
+  .feedback-grid { grid-template-columns: 1fr; }
+  .feedback-form { padding: 26px; }
+}
